@@ -1,0 +1,114 @@
+html, body {
+    height: 100%;
+}
+
+:root{
+    /* Green gradient palette (from attachment) */
+    --primary-1: #074B3F; /* deep green top */
+    --primary-2: #2ED5A1; /* bright mint bottom */
+    --bg-dark: #05352B;   /* deep green for conversion area */
+    --card-dark: #0A4A3E; /* card background */
+    --muted: #BEEADE;     /* muted text */
+    --accent: #28E0A8;    /* button accent */
+    --white-strong: #FFFFFF;
+}
+
+body{
+    margin: 0;
+    font-family: "Inter", sans-serif;
+    font-optical-sizing: auto;
+    /* gradient background using user-supplied green palette */
+    background: linear-gradient(180deg, var(--primary-1) 0%, var(--primary-2) 100%);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    color: var(--white-strong);
+}
+
+
+h1{
+    color: white;
+    text-align: center;
+    margin-top: 20px;
+    font-weight: 700;  
+}
+
+#input-value{
+    display: block;
+    margin: 20px auto;
+    /* remove extra padding so text can be vertically centered */
+    padding: 0;
+    /* keep width/height as requested, make the number large and bold */
+    font-size: 36px;
+    font-weight: 700;
+    color: var(--white-strong);
+    text-align: center;
+    /* vertically center single-line input by matching line-height to height */
+    line-height: 83px;
+    border-radius: 5px;
+    /* white border and input background same as body */
+    border: 2px solid rgba(255,255,255,0.9);
+    background-color: rgba(255,255,255,0.06);
+    width: 100px;
+    height: 83px;
+    outline: none;
+}
+
+
+#convert-button{
+    display: block;
+    margin: 20px auto;
+    padding: 5px;
+    font-size: 14px;
+    border-radius: 5px;
+    border: none;
+    width: 96px;
+    height: 36px;
+    cursor: pointer;
+    background: linear-gradient(90deg, rgba(255,255,255,0.12), rgba(255,255,255,0.06));
+    color: var(--white-strong);
+    font-weight: 600;
+}
+
+#convert-button:hover{
+    background: linear-gradient(90deg, rgba(255,255,255,0.12), var(--accent));
+    color: #05251E;
+}
+ h2 {
+    color: #E6EEF8;
+}
+
+/* Top bar keeps the same color as the body */
+.top-bar{
+    /* green horizontal gradient in the top bar */
+    background: linear-gradient(90deg, var(--primary-1), var(--primary-2));
+    padding: 20px 0;
+    flex: 0 0 auto;
+}
+.conversion-results {
+    background-color: var(--bg-dark); /* bottom area color */
+    color: var(--muted);
+    font-size: 13px;
+    text-align: center;
+    flex: 1 1 auto;
+    margin-top: 0;
+    padding: 28px 14px;
+    overflow: auto;
+}
+
+/* Individual conversion cards */
+.conversion-result{
+    background-color: var(--card-dark); /* card background */
+    padding: 14px 16px;
+    margin: 12px auto;
+    border-radius: 10px;
+    max-width: 480px;
+    box-shadow: 0 10px 30px rgba(3,30,24,0.45);
+    border: 1px solid rgba(255,255,255,0.03);
+}
+
+.conversion-result p{
+    color: var(--white-strong);
+    margin: 8px 0 0 0;
+    font-weight: 600;
+}
